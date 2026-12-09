@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123b2d">
+<title>Holiday Cup Rewards | A Christmas Surprise</title>
+<style>
+:root{--forest:#123b2d;--forest2:#1e5943;--cream:#fffaf0;--gold:#d8b56d;--red:#b7353e;--ink:#18372c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:28px 16px 22px;color:var(--ink);font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at 15% 8%,#2b7255 0,transparent 32%),linear-gradient(145deg,#0d2e24,#174b38 60%,#0b2b22);display:flex;justify-content:center;align-items:center}
+.snow{position:fixed;inset:0;pointer-events:none;opacity:.32;background-image:radial-gradient(2px 2px at 25px 30px,#fff 99%,transparent),radial-gradient(2px 2px at 100px 90px,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 155px 55px,#fff 99%,transparent);background-size:190px 150px;animation:fall 16s linear infinite}
+@keyframes fall{to{background-position:0 300px}}
+main{position:relative;width:min(460px,100%);text-align:center}
+.brandline{display:flex;justify-content:center;align-items:center;gap:9px;color:#f1dba9;font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase}
+.brandline:before,.brandline:after{content:"";height:1px;width:27px;background:#d8b56d}
+h1{font-family:Georgia,serif;font-size:clamp(39px,10vw,55px);line-height:.98;letter-spacing:-1.5px;color:#fffaf0;margin:16px 0 9px;font-weight:500}
+.subtitle{color:#e5eee6;font-size:14px;line-height:1.5;margin:0 auto 22px;max-width:310px}
+.panel{background:var(--cream);border:1px solid #ead9b8;border-radius:25px;padding:24px 19px 20px;box-shadow:0 24px 65px #061d1680}
+.eyebrow{font-size:10px;letter-spacing:2px;font-weight:700;color:#8d7040;text-transform:uppercase;margin:0 0 8px}
+h2{font:500 25px Georgia,serif;margin:0 0 7px;color:var(--forest)}
+.instruction{font-size:13px;line-height:1.45;color:#66736a;margin:0 0 17px}
+#scratchArea{position:relative;width:100%;height:228px;border-radius:17px;overflow:hidden;background:linear-gradient(145deg,#f9edcf,#f0d99f);border:1px solid #d5b977;isolation:isolate}
+#prize{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:15px;color:var(--forest);z-index:0}
+#emoji{font-size:39px;line-height:1.2}
+#prizeTitle{font:600 23px Georgia,serif;margin:8px 0 5px}
+#prizeText{font-size:12px;line-height:1.45;color:#58675e;max-width:270px}
+#couponCode{font-size:10px;letter-spacing:2px;font-weight:700;color:#98733a;margin-top:10px}
+#cover{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:none;user-select:none;-webkit-user-select:none}
+.hint{font-size:11px;color:#68756c;margin:13px 0 0}
+.actions{display:flex;justify-content:center;margin-top:17px}
+button{border:0;border-radius:30px;padding:13px 22px;font-size:11px;font-weight:700;letter-spacing:1px;cursor:pointer}
+.primary{background:var(--red);color:#fff;box-shadow:0 5px 12px #b7353e30}
+.primary:active{transform:scale(.98)}
+.legal{font-size:10px;line-height:1.5;color:#e3ece4;margin:15px auto 0;max-width:340px}
+.legal strong{color:#f1dba9}
+footer{font-size:9px;letter-spacing:.6px;color:#c8d9cd;margin-top:13px}
+@media(max-width:380px){body{padding:18px 12px}.panel{padding:20px 14px 17px}#scratchArea{height:215px}}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<main>
+  <div class="brandline">Holiday cup rewards</div>
+  <h1>A Little<br>Christmas Magic</h1>
+  <p class="subtitle">Your cup has a surprise waiting. Scratch the gold to reveal your holiday reward.</p>
+  <section class="panel">
+    <p class="eyebrow">A festive surprise, just for you</p>
+    <h2>Unwrap your reward</h2>
+    <p class="instruction">Use your finger to scratch across the gold card.</p>
+    <div id="scratchArea">
+      <div id="prize" aria-live="polite">
+        <div id="emoji">🎁</div>
+        <strong id="prizeTitle">Your surprise awaits</strong>
+        <span id="prizeText">A little holiday treat is hiding beneath the gold.</span>
+        <span id="couponCode"></span>
+      </div>
+      <canvas id="cover" aria-label="Scratch here to reveal your surprise"></canvas>
+    </div>
+    <p class="hint" id="hint">✦ Scratch to reveal your reward ✦</p>
+    <div class="actions"><button class="primary" id="reveal">REVEAL MY REWARD</button></div>
+  </section>
+  <p class="legal"><strong>Student design concept.</strong> This is a fictional school project and is not affiliated with, sponsored by, or endorsed by Starbucks. Rewards and giveaway are pretend, have no cash value, and cannot be redeemed. No real sweepstakes or vehicle prize is being offered.</p>
+  <footer>HOLIDAY CUP CONCEPT • MADE FOR A CLASS PROJECT</footer>
+</main>
+<script>
+(()=>{
+ const canvas=document.getElementById('cover'),ctx=canvas.getContext('2d'),area=document.getElementById('scratchArea');
+ const prizes=[
+  ['🍭','FREE CAKE POP','A sweet little treat to brighten your day.','HOLIDAY REWARD • DEMO'],
+  ['☕','FREE TALL BREWED COFFEE','A classic coffee, on this pretend holiday reward.','HOLIDAY REWARD • DEMO'],
+  ['🍵','20% OFF A DRINK','Enjoy a little seasonal discount on a drink.','CUP CODE: JINGLE20'],
+  ['🥐','$2 OFF A BAKERY ITEM','A cozy bite to go with your favorite drink.','CUP CODE: SNOWDAY2'],
+  ['🚘','DREAM CAR GIVEAWAY','You found a pretend entry for a brand-new car giveaway!','FICTIONAL ENTRY • NO ACTUAL DRAWING']
+ ];
+ let active=false,last=null,won=false,dist=0,scale=1;
+ function setup(){
+  const r=area.getBoundingClientRect();scale=window.devicePixelRatio||1;
+  canvas.width=Math.round(r.width*scale);canvas.height=Math.round(r.height*scale);
+  canvas.style.width=r.width+'px';canvas.style.height=r.height+'px';
+  ctx.setTransform(scale,0,0,scale,0,0);
+  const g=ctx.createLinearGradient(0,0,r.width,r.height);
+  g.addColorStop(0,'#b88a3b');g.addColorStop(.48,'#f5e4b0');g.addColorStop(1,'#b88732');
+  ctx.globalCompositeOperation='source-over';ctx.fillStyle=g;ctx.fillRect(0,0,r.width,r.height);
+  ctx.fillStyle='rgba(255,255,255,.88)';ctx.textAlign='center';ctx.font='700 13px Arial';
+  ctx.fillText('✦  SCRATCH TO REVEAL  ✦',r.width/2,r.height/2-7);
+  ctx.font='26px Georgia';ctx.fillText('❄     ✧     ❄',r.width/2,r.height/2+29);
+  ctx.globalCompositeOperation='destination-out';
+ }
+ function coords(x,y){const r=canvas.getBoundingClientRect();return{x:x-r.left,y:y-r.top}}
+ function rub(p){
+  ctx.save();ctx.globalCompositeOperation='destination-out';ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=52;
+  if(last){ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();dist+=Math.hypot(p.x-last.x,p.y-last.y)}
+  ctx.beginPath();ctx.arc(p.x,p.y,26,0,Math.PI*2);ctx.fill();ctx.restore();last=p;
+  if(dist>310)reveal();
+ }
+ function start(x,y){if(won)return;active=true;last=null;rub(coords(x,y))}
+ function move(x,y){if(!active||won)return;rub(coords(x,y))}
+ function stop(){active=false;last=null}
+ canvas.addEventListener('pointerdown',e=>{e.preventDefault();start(e.clientX,e.clientY);try{canvas.setPointerCapture(e.pointerId)}catch(_){}});
+ canvas.addEventListener('pointermove',e=>{if(active){e.preventDefault();move(e.clientX,e.clientY)}});
+ canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);
+ function reveal(){
+  if(won)return;won=true;stop();
+  const p=prizes[Math.floor(Math.random()*prizes.length)];
+  document.getElementById('emoji').textContent=p[0];
+  document.getElementById('prizeTitle').textContent=p[1];
+  document.getElementById('prizeText').textContent=p[2];
+  document.getElementById('couponCode').textContent=p[3];
+  canvas.style.transition='opacity .35s ease';canvas.style.opacity='0';
+  document.getElementById('hint').textContent='✦ Your holiday surprise is revealed ✦';
+  document.getElementById('reveal').textContent='REWARD REVEALED';
+  document.getElementById('reveal').disabled=true;
+  document.getElementById('reveal').style.opacity='.65';
+ }
+ document.getElementById('reveal').addEventListener('click',reveal);
+ setup();window.addEventListener('resize',()=>{if(!won)setup()});
+})();
+</script>
+</body>
+</html>
